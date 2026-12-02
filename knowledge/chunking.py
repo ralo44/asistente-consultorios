@@ -171,13 +171,16 @@ def chunk_markdown(doc: Document, max_tokens: int = 400) -> list[Chunk]:
 
 
 def chunk_document(doc: Document, max_tokens: int = CHUNK_TOKENS) -> list[Chunk]:
-    """Elige la estrategia por `tipo_doc`: runbook y politica → Markdown; contrato →
-    recursiva; faq → fija (con 15% de traslape)."""
+    """Elige la estrategia por `tipo_doc` o formato: Markdown estructurado (`runbook`,
+    `politica`, `nom`, `norma`, `tramite`, `guia` o `.md`) → `chunk_markdown`; `contrato` →
+    `chunk_recursive`; el resto → `chunk_fixed` (con 15% de traslape)."""
     tipo = doc.metadatos.get("tipo_doc")
-    if tipo in ("runbook", "politica"):
+    if tipo in ("runbook", "politica", "nom", "norma", "tramite", "guia"):
         return chunk_markdown(doc, max_tokens)
     if tipo == "contrato":
         return chunk_recursive(doc, max_tokens)
+    if doc.doc_id.endswith(".md"):
+        return chunk_markdown(doc, max_tokens)
     return chunk_fixed(doc, max_tokens, overlap=round(max_tokens * FIXED_OVERLAP_RATIO))
 
 

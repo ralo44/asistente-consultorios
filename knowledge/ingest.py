@@ -19,6 +19,8 @@ from pathlib import Path
 from pypdf import PdfReader
 
 PROVEEDORES_PATH = Path(__file__).resolve().parents[1] / "data" / "proveedores.json"
+IGNORED_DIRS = {"raw", "scripts", "__pycache__"}
+IGNORED_FILES = {"manifest.json"}
 PAGE_BREAK = "\f"  # Separador de páginas dentro del texto completo de un PDF.
 REPEATED_LINE_RATIO = 0.6  # Una línea en ≥ 60% de las páginas es encabezado o pie.
 EDGE_LINES = 2  # Líneas del borde de cada página donde se buscan "Página N de M".
@@ -138,6 +140,8 @@ def _metadatos(doc_id: str, path: Path, texto: str, titulo: str) -> dict:
     }
     if metadatos["tipo_doc"] == "contrato":
         metadatos["proveedor"] = _proveedor(path)
+    elif metadatos["tipo_doc"] in ("nom", "norma"):
+        metadatos["norma"] = path.stem.upper()
     return metadatos
 
 
@@ -191,8 +195,14 @@ def load_path(path: Path, root: Path) -> list[Document]:
 
 
 def corpus_files(root: Path) -> list[Path]:
-    """Archivos del corpus en orden estable (ordenados por ruta)."""
-    return sorted(p for p in root.rglob("*") if p.is_file() and not p.name.startswith("."))
+    """Archivos del corpus en orden estable (ignora ocultos, raw/, scripts/ y manifest.json)."""
+    return sorted(
+        p
+        for p in root.rglob("*")
+        if p.is_file()
+        and p.name not in IGNORED_FILES
+        and not any(part.startswith(".") or part in IGNORED_DIRS for part in p.relative_to(root).parts)
+    )
 
 
 def load_dir(root: Path) -> list[Document]:
