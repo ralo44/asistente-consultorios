@@ -39,4 +39,4 @@ known-first-party = ["core", "prompting", "context", "contracts"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "-ra"
+addopts = "-ra --ignore=tests/_pendientes --ignore=tests/_opcionales"

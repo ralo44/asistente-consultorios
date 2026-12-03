@@ -1,0 +1,17 @@
+{
+  "nom-004-ssa3-2012": {
+    "url": "https://dof.gob.mx/normasOficiales/4909/SALUD/SALUD.html",
+    "descargado": "2026-12-02",
+    "sha256": "6233da19667a60f6e459d595f57dcf0b7edca40407fa46a5e2b5a6fa90f6ebec"
+  },
+  "nom-005-ssa3-2018": {
+    "url": "https://dof.gob.mx/normasOficiales/8305/salud11_C/salud11_C.html",
+    "descargado": "2026-12-02",
+    "sha256": "f6048e5869f6e3c1b892b3d536947787571c03e9949755fdd110dcf0e80d0eb8"
+  },
+  "nom-087-semarnat-ssa1-2002": {
+    "url": "https://dof.gob.mx/nota_detalle.php?codigo=704675&fecha=17/02/2003",
+    "descargado": "2026-12-02",
+    "sha256": "ccd9b74e79fe00073e730e0c541a3ae4965f3133af1b86ed8137bf64b4df8b4b"
+  }
+}
