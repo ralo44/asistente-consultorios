@@ -78,6 +78,13 @@ def _invalid_args(error: ValidationError) -> str:
         parts.append(f"{where}: {err['msg']}" if where else err["msg"])
     return "Argumentos inválidos: " + "; ".join(parts)
 
+def rechazo(nombre: str) -> dict:
+    """El `tool_error` de una escritura que la persona no aprobó."""
+    return tool_error(
+        "permiso",
+        f"El usuario rechazó {nombre}",
+        sugerencia="Explica al usuario que la acción no se hizo porque la rechazó.",
+    )
 
 def _normalize(result: dict) -> dict:
     """Convierte el error heredado `{"error": "texto"}` en un `tool_error` de negocio."""
@@ -166,13 +173,20 @@ class ToolRunner:
             result = tool_error("validacion", _invalid_args(e), reintentable=True)
             return self._record(name, result, intentos=0)
 
-        # 4 y 5. Ejecutar con timeout; reintentar solo transitorios idempotentes.
+         # 4. ¿La aprueba una persona? Solo las escrituras, y solo si hay a quién preguntar.
+        aprobada = None
+        if self.aprobar and politica.permiso == "escritura":
+            aprobada = self.aprobar(name, args.model_dump())
+            if not aprobada:
+                return self._record(name, rechazo(name), intentos=0, aprobada=False)
+
+        # 5 y 6. Ejecutar con timeout; reintentar solo transitorios idempotentes.
         intentos = 0
         while True:
             intentos += 1
             try:
                 result = _normalize(self._with_timeout(spec, args, politica.timeout_s))
-                return self._record(name, result, intentos)
+                return self._record(name, result, intentos, aprobada)
             except (FutureTimeoutError, TransientToolError) as e:
                 motivo = (
                     f"{name} no respondió en {politica.timeout_s} s"
@@ -182,16 +196,16 @@ class ToolRunner:
                 if not politica.idempotente:
                     # Repetir una escritura no idempotente podría duplicarla.
                     result = tool_error("transitorio", motivo, reintentable=False)
-                    return self._record(name, result, intentos)
+                    return self._record(name, result, intentos, aprobada)
                 if intentos > self.retries:
                     result = tool_error("transitorio", motivo, reintentable=True)
-                    return self._record(name, result, intentos)
+                    return self._record(name, result, intentos, aprobada)
                 self.sleep(BACKOFF_BASE_S * 2 ** (intentos - 1))
             except Exception:
                 logger.warning("La herramienta %s falló", name, exc_info=True)
                 result = tool_error("permanente", f"La herramienta {name} falló")
-                return self._record(name, result, intentos)
-
+                return self._record(name, result, intentos, aprobada)
+            
     def _with_timeout(self, spec: ToolSpec, args: BaseModel, timeout_s: float) -> dict:
         """Ejecuta el handler en un hilo y espera máximo `timeout_s`.
 
@@ -206,7 +220,9 @@ class ToolRunner:
         finally:
             pool.shutdown(wait=False)
 
-    def _record(self, name: str, result: dict, intentos: int) -> dict:
+    def _record(
+        self, name: str, result: dict, intentos: int, aprobada: bool | None = None
+    ) -> dict:
         """Registra nombre, permiso, resultado e intentos. Nunca los argumentos."""
         error = result.get("error")
         evento = {

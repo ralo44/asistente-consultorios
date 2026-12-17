@@ -1,0 +1,51 @@
+{
+  "checklists": {
+    "CHK-1001": {
+      "id": "CHK-1001",
+      "consultorio": "Consultorio Sur",
+      "titulo": "Checklist RPBI",
+      "items": [
+        {
+          "requisito": "Contar con recipiente rígido rojo para punzocortantes.",
+          "norma_citada": "NOM-087-SEMARNAT-SSA1-2002 › 6.2.2",
+          "categoria": "rpbi",
+          "estado": "pendiente"
+        }
+      ],
+      "creado_en": "2026-12-09T16:48:32+00:00"
+    },
+    "CHK-1002": {
+      "id": "CHK-1002",
+      "consultorio": "Consultorio Sur",
+      "titulo": "Checklist RPBI",
+      "items": [
+        {
+          "requisito": "Contar con recipiente rígido rojo para punzocortantes.",
+          "norma_citada": "NOM-087-SEMARNAT-SSA1-2002 › 6.2.2",
+          "categoria": "rpbi",
+          "estado": "pendiente"
+        }
+      ],
+      "creado_en": "2026-12-17T18:08:22+00:00"
+    },
+    "CHK-1003": {
+      "id": "CHK-1003",
+      "consultorio": "Consultorio Sur",
+      "titulo": "Checklist RPBI",
+      "items": [
+        {
+          "requisito": "Contar con recipiente rígido rojo para punzocortantes.",
+          "norma_citada": "NOM-087-SEMARNAT-SSA1-2002 › 6.2.2",
+          "categoria": "rpbi",
+          "estado": "pendiente"
+        }
+      ],
+      "creado_en": "2026-12-17T18:14:40+00:00"
+    }
+  },
+  "llaves": {
+    "035c1c5016dfaf9a": "CHK-1001",
+    "1c2ab688d5788693": "CHK-1002",
+    "224aa565c6821b7c": "CHK-1003"
+  }
+}
