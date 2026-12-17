@@ -41,11 +41,38 @@
         }
       ],
       "creado_en": "2026-12-17T18:14:40+00:00"
+    },
+    "CHK-1004": {
+      "id": "CHK-1004",
+      "consultorio": "Consultorio Mérida Centro",
+      "titulo": "Checklist de Infraestructura y Expediente Clínico",
+      "items": [
+        {
+          "requisito": "Contar con la infraestructura física y áreas interrelacionadas adecuadas para la atención médica ambulatoria.",
+          "norma_citada": "NOM-005-SSA3-2018, numeral 4.17",
+          "categoria": "infraestructura",
+          "estado": "pendiente"
+        },
+        {
+          "requisito": "Disponer del equipo médico y mobiliario indispensable para la prestación de los servicios.",
+          "norma_citada": "NOM-005-SSA3-2018, numerales 4.15 y 4.19",
+          "categoria": "infraestructura",
+          "estado": "pendiente"
+        },
+        {
+          "requisito": "Integrar un expediente clínico único por cada paciente que cumpla con los requisitos normativos.",
+          "norma_citada": "NOM-004-SSA3-2012, numeral 5.14",
+          "categoria": "expediente",
+          "estado": "pendiente"
+        }
+      ],
+      "creado_en": "2026-12-17T20:28:00+00:00"
     }
   },
   "llaves": {
     "035c1c5016dfaf9a": "CHK-1001",
     "1c2ab688d5788693": "CHK-1002",
-    "224aa565c6821b7c": "CHK-1003"
+    "224aa565c6821b7c": "CHK-1003",
+    "c67c2c57e0e33d19": "CHK-1004"
   }
 }

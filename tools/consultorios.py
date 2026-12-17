@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 
 from knowledge.embeddings import make_embedder
 from knowledge.rag import etiqueta
+from knowledge.retrieval import Retriever
 from knowledge.store import COLLECTION, STORE_PATH, open_store
 
 if TYPE_CHECKING:
@@ -68,10 +69,11 @@ def buscar_normativa(
     store_path: Path | str = STORE_PATH,
     embedder_kind: str = "gemini",
 ) -> dict:
-    """Busca fragmentos relevantes en `corpus/` indexado en ChromaDB."""
+    """Busca fragmentos relevantes en `corpus/` usando búsqueda híbrida (BM25 + vectores)."""
     where = {"norma": args.norma.upper()} if args.norma else None
     store = open_store(make_embedder(embedder_kind), path=store_path, name=COLLECTION)
-    hits = store.search(args.consulta, k=args.k, where=where)
+    retriever = Retriever(store, modo="hibrida")
+    hits = retriever.search(args.consulta, k=args.k, where=where)
     if not hits:
         return {
             "encontrado": False,
@@ -85,7 +87,7 @@ def buscar_normativa(
                 "fuente": etiqueta(h.metadatos),
                 "norma": h.metadatos.get("norma", ""),
                 "distancia": round(h.distancia, 4),
-                "extracto": h.texto[:600],
+                "extracto": h.texto,
             }
             for h in hits
         ],
